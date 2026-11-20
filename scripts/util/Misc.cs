@@ -33,6 +33,9 @@ public class Misc
             case "Flicker":
                 tex = skin.ModFlickerImage;
                 break;
+            case "Flashlight":
+                tex = skin.ModFlashlightImage;
+                break;
             case "Chaos":
                 tex = skin.ModChaosImage;
                 break;
