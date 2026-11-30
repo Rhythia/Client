@@ -291,6 +291,9 @@ msgstr "Abilita la riproduzione della musica del menu quando il menu è silenzio
 msgid "Enables miss sound playback"
 msgstr "Abilita la riproduzione del miss sound"
 
+msgid "Expands the grid visually when the Hard Rock modifier is enabled"
+msgstr "Rende la griglia visivamente più grande quando il modificatore Hard Rock è abilitato"
+
 #. {0} = export file path
 msgid "Exporting to {0}"
 msgstr "Esportando a {0}"
@@ -351,6 +354,9 @@ msgstr "Valore transizione tarra HP"
 
 msgid "HUD Parallax"
 msgstr "Parallasse HUD"
+
+msgid "Hard Rock Visual Assist"
+msgstr "Assistenza alla visibilità con Hard Rock abilitato"
 
 #. Hex as in hexadecimal
 msgid "Hex"
