@@ -287,6 +287,9 @@ msgstr ""
 msgid "Enables miss sound playback"
 msgstr ""
 
+msgid "Expands the grid visually when the Hard Rock modifier is enabled"
+msgstr ""
+
 #. {0} = export file path
 msgid "Exporting to {0}"
 msgstr ""
@@ -346,6 +349,9 @@ msgid "HP Bar Easing Value"
 msgstr ""
 
 msgid "HUD Parallax"
+msgstr ""
+
+msgid "Hard Rock Visual Assist"
 msgstr ""
 
 #. Hex as in hexadecimal
