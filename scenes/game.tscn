@@ -41,7 +41,10 @@
 [ext_resource type="Script" uid="uid://cvaggwr3rrenl" path="res://scripts/game/renderers/NoteRenderer.cs" id="34_pr1ej"]
 [ext_resource type="Texture2D" uid="uid://bc0w1ujoshiyk" path="res://user/skins/default/game/visibility_assist.png" id="36_05nbr"]
 [ext_resource type="Script" uid="uid://c8d872aoiqglo" path="res://scripts/PlayerInputController.cs" id="37_02fa5"]
+[ext_resource type="Texture2D" uid="uid://cxnhlognej84e" path="res://textures/ui/coderot.png" id="38_0sl42"]
 [ext_resource type="Script" uid="uid://dlxxg2h4cl5hj" path="res://scripts/game/ui/PauseMenu.cs" id="38_8ool0"]
+[ext_resource type="Script" uid="uid://cvbsl2v6caljn" path="res://scenes/MobileOverlay.cs" id="38_oaba0"]
+[ext_resource type="Texture2D" uid="uid://wlbnbpicujlg" path="res://textures/ui/pibbyglitch.png" id="40_458eo"]
 [ext_resource type="Script" uid="uid://c24b7vefbxvbh" path="res://scripts/game/ui/PlaytestOverlay.cs" id="40_m4url"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_05nbr"]
@@ -221,6 +224,8 @@ texture_repeat = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_3p7x2"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_458eo"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d5aou"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_r7xjp"]
@@ -269,10 +274,11 @@ Button/styles/pressed = SubResource("StyleBoxFlat_y08lf")
 font = ExtResource("24_j6p10")
 font_size = 18
 
-[node name="SceneGame" type="Node" unique_id=909809067 node_paths=PackedStringArray("Runner", "Menu", "PlaytestOverlay", "ReplayManager", "PlayerInputController", "CursorManager")]
+[node name="SceneGame" type="Node" unique_id=909809067 node_paths=PackedStringArray("Runner", "Menu", "MobileOverlay", "PlaytestOverlay", "ReplayManager", "PlayerInputController", "CursorManager")]
 script = ExtResource("1_m4url")
 Runner = NodePath("Runner")
 Menu = NodePath("Menu")
+MobileOverlay = NodePath("MobileOverlay")
 PlaytestOverlay = NodePath("PlaytestOverlay")
 ReplayManager = NodePath("ReplayManager")
 PlayerInputController = NodePath("PlayerInputController")
@@ -718,6 +724,7 @@ size = 5.0
 
 [node name="Video" type="MeshInstance3D" parent="Runner" unique_id=1036410191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
+visible = false
 material_override = SubResource("StandardMaterial3D_rj3ky")
 transparency = 1.0
 cast_shadow = 0
@@ -728,6 +735,52 @@ skeleton = NodePath("../..")
 transparent_bg = true
 canvas_item_default_texture_filter = 2
 size = Vector2i(1920, 1080)
+
+[node name="MobileOverlay" type="Panel" parent="." unique_id=1212257532 node_paths=PackedStringArray("runner")]
+visible = false
+z_index = -1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_458eo")
+script = ExtResource("38_oaba0")
+runner = NodePath("../Runner")
+
+[node name="Menu" type="Button" parent="MobileOverlay" unique_id=377458048]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.016
+anchor_top = 0.028
+anchor_right = 0.147
+anchor_bottom = 0.261
+offset_left = -0.48000145
+offset_top = -0.15999985
+offset_right = -0.16000366
+offset_bottom = 0.08000183
+icon = ExtResource("38_0sl42")
+autowrap_trim_flags = 0
+icon_alignment = 1
+expand_icon = true
+
+[node name="Skip" type="Button" parent="MobileOverlay" unique_id=1942124178]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.016
+anchor_top = 0.739
+anchor_right = 0.147
+anchor_bottom = 0.97200006
+offset_left = -0.48000145
+offset_top = -0.08001709
+offset_right = -0.16000366
+offset_bottom = 0.15997314
+icon = ExtResource("40_458eo")
+alignment = 0
+autowrap_trim_flags = 0
+icon_alignment = 1
+expand_icon = true
 
 [node name="QuitOverlay" type="Panel" parent="." unique_id=316579954]
 visible = false

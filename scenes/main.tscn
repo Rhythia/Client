@@ -373,6 +373,7 @@ offset_right = -6.1035156e-05
 offset_bottom = -6.1035156e-05
 grow_horizontal = 2
 grow_vertical = 2
+offset_transform_enabled = true
 offset_transform_visual_only = false
 theme = ExtResource("3_tipki")
 theme_override_styles/panel = SubResource("StyleBoxFlat_1q06g")

@@ -53,6 +53,11 @@ public partial class SettingsMenu : ColorRect
 
         Modulate = Color.Color8(255, 255, 255, 0);
 
+        if (OS.GetName() == "Android")
+        {
+            holder.OffsetTransformScale = new Vector2(1.5f, 1.5f);
+        }
+
         LineEdit profileEdit = header.GetNode<LineEdit>("ProfileEdit");
 
         header.GetNode<Button>("CreateProfile").Pressed += () =>

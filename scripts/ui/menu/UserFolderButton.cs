@@ -7,4 +7,13 @@ public partial class UserFolderButton : Button
     {
         OS.ShellShowInFileManager(Constants.USER_FOLDER);
     }
+
+    public override void _Ready()
+    {
+        if (OS.GetName() == "Android")
+        {
+            Text = $"User Folder Path: {Constants.USER_FOLDER}";
+            Disabled = true;
+        }
+    }
 }

@@ -14,6 +14,9 @@ public partial class Game : BaseScene
     public PauseMenu Menu;
 
     [Export]
+    public Panel MobileOverlay;
+
+    [Export]
     public PlaytestOverlay PlaytestOverlay;
 
     [Export]
@@ -88,6 +91,34 @@ public partial class Game : BaseScene
                     return;
                 Menu.ShowMenu(!Menu.Shown);
             }
+        };
+
+        MobileOverlay.GetNode<Button>("Menu").Pressed += () =>
+        {
+            if (Runner.ObjectIndicesStart[typeof(Note)] > 0 && Attempt.Progress < Attempt.Map.Notes[^1].Millisecond)
+            {
+                Attempt.Qualifies = false;
+            }
+
+            if (SettingsManager.Shown)
+            {
+                SettingsMenu.Instance.HideMenu();
+            }
+            else
+            {
+                if (Rhythia.TempMode && !PlaytestOverlay.PlaytestInit)
+                    return;
+                Menu.ShowMenu(!Menu.Shown);
+            }
+        };
+
+        MobileOverlay.GetNode<Button>("Skip").Pressed += () =>
+        {
+            if (Lobby.Players.Count > 1)
+                return;
+            Runner.Skip();
+
+            MobileOverlay.GetNode<Button>("Skip").Visible = false;
         };
 
         PlayerInputController.OnToggleReplayViewerVisibility += () =>

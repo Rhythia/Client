@@ -7,6 +7,12 @@ public partial class ImportButton : Button
 
     public override void _Ready()
     {
+        if (OS.GetName() == "Android")
+        {
+            Visible = false;
+            Disabled = true;
+        }
+
         importDialog = GetNode<FileDialog>("ImportDialog");
     }
 
