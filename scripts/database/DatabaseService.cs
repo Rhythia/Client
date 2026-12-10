@@ -18,7 +18,6 @@ public partial class DatabaseService : Node
 
     public override void _Ready()
     {
-        Batteries.Init();
         Connection = new SQLiteConnection(DATABASE_PATH);
     }
 
