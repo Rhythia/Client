@@ -41,10 +41,8 @@
 [ext_resource type="Script" uid="uid://cvaggwr3rrenl" path="res://scripts/game/renderers/NoteRenderer.cs" id="34_pr1ej"]
 [ext_resource type="Texture2D" uid="uid://bc0w1ujoshiyk" path="res://user/skins/default/game/visibility_assist.png" id="36_05nbr"]
 [ext_resource type="Script" uid="uid://c8d872aoiqglo" path="res://scripts/PlayerInputController.cs" id="37_02fa5"]
-[ext_resource type="Texture2D" uid="uid://cxnhlognej84e" path="res://textures/ui/coderot.png" id="38_0sl42"]
 [ext_resource type="Script" uid="uid://dlxxg2h4cl5hj" path="res://scripts/game/ui/PauseMenu.cs" id="38_8ool0"]
 [ext_resource type="Script" uid="uid://cvbsl2v6caljn" path="res://scenes/MobileOverlay.cs" id="38_oaba0"]
-[ext_resource type="Texture2D" uid="uid://wlbnbpicujlg" path="res://textures/ui/pibbyglitch.png" id="40_458eo"]
 [ext_resource type="Script" uid="uid://c24b7vefbxvbh" path="res://scripts/game/ui/PlaytestOverlay.cs" id="40_m4url"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_05nbr"]
@@ -225,6 +223,18 @@ texture_repeat = false
 [sub_resource type="QuadMesh" id="QuadMesh_3p7x2"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_458eo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0sl42"]
+bg_color = Color(0, 0, 0, 0.8784314)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d5aou"]
 
@@ -737,7 +747,6 @@ canvas_item_default_texture_filter = 2
 size = Vector2i(1920, 1080)
 
 [node name="MobileOverlay" type="Panel" parent="." unique_id=1212257532 node_paths=PackedStringArray("runner")]
-visible = false
 z_index = -1
 anchors_preset = 15
 anchor_right = 1.0
@@ -759,7 +768,10 @@ offset_left = -0.48000145
 offset_top = -0.15999985
 offset_right = -0.16000366
 offset_bottom = 0.08000183
-icon = ExtResource("38_0sl42")
+theme_override_fonts/font = ExtResource("5_pxgh4")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_0sl42")
+text = "Pause Menu"
 autowrap_trim_flags = 0
 icon_alignment = 1
 expand_icon = true
@@ -776,8 +788,10 @@ offset_left = -0.48000145
 offset_top = -0.08001709
 offset_right = -0.16000366
 offset_bottom = 0.15997314
-icon = ExtResource("40_458eo")
-alignment = 0
+theme_override_fonts/font = ExtResource("5_pxgh4")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_0sl42")
+text = "Skip"
 autowrap_trim_flags = 0
 icon_alignment = 1
 expand_icon = true
