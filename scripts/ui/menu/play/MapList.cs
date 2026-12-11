@@ -599,7 +599,7 @@ public partial class MapList : Panel, ISkinnable
                         button.UpdateOutline(1.0f);
                     }
                 }
-                if (mouseButton.ButtonIndex == MouseButton.Right)
+                if (mouseButton.ButtonIndex == MouseButton.Middle)
                 {
                     ContextMenu.Show(mouseButton.GlobalPosition, button.Map);
                     ToggleSelectionCursor(true, true);

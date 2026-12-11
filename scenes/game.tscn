@@ -747,6 +747,7 @@ canvas_item_default_texture_filter = 2
 size = Vector2i(1920, 1080)
 
 [node name="MobileOverlay" type="Panel" parent="." unique_id=1212257532 node_paths=PackedStringArray("runner")]
+visible = false
 z_index = -1
 anchors_preset = 15
 anchor_right = 1.0
