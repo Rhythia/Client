@@ -4,8 +4,8 @@ using Godot;
 public partial class MobileOverlay : Panel
 {
     [Export]
-    public Runner runner;
-    public Attempt attempt;
+    private Runner runner;
+    private Attempt attempt;
 
     private Button skip;
 

@@ -194,6 +194,11 @@ public partial class Game : BaseScene
 
         MenuCursor.Instance.UpdateVisible(false, false);
         SceneManager.Space.UpdateState(true);
+
+        bool disableVideo = util.Video.GetDbDisableVideo(Attempt.Map.GetMapObjectHash());
+
+        Attempt.Map.DisableVideo = disableVideo;
+
         SceneManager.Space.UpdateMap(Attempt.Map);
 
         var focused = SceneManager.Root.GetViewport().GuiGetFocusOwner();
@@ -261,12 +266,7 @@ public partial class Game : BaseScene
         var parsedMap = MapParser.Decode(map.FolderPath, Rhythia.AudioFilePath);
         parsedMap.Id = map.Id;
 
-        string hash = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(Path.Combine(map.FolderPath, "objects.phxmo"))));
-        Map mapRow = DatabaseService.Connection.Table<Map>().FirstOrDefault<Map>(row => row.ObjectHash == hash);
-
-        bool mapDisableVideo = mapRow != null && mapRow.DisableVideo;
-        bool globalVideoDisable = (bool)SettingsManager.Instance.Settings.DisableVideoGlobal;
-        bool disableVideo = mapDisableVideo || globalVideoDisable;
+        bool disableVideo = util.Video.GetDisableVideo(map.GetMapObjectHash());
 
         Attempt = new(parsedMap, speed, startFrom, cameraMode, mods, players, replays, disableVideo: disableVideo);
 
