@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using Godot;
@@ -230,5 +231,10 @@ public partial class Map : RefCounted
             },
             "\t"
         );
+    }
+
+    public string GetMapObjectHash()
+    {
+        return Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(Path.Combine(FolderPath, "objects.phxmo"))));
     }
 }
