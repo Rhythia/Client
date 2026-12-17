@@ -170,7 +170,7 @@ outline_color = Color(0, 0, 0, 1)
 shadow_size = 4
 shadow_color = Color(0, 0, 0, 1)
 
-[node name="MapInfoContainer" type="Panel" unique_id=150923669 node_paths=PackedStringArray("info", "dim", "coverBackground", "cover", "infoSubholder", "mainLabelParent", "extraLabelParent", "artistLink", "exportButton", "favoriteButton", "videoButton", "videoDialog", "copyButton", "copyDialog", "deleteButton", "actions", "preview", "speedHolder", "speedPresets", "playHolder", "startButton", "leaderboard", "lbScrollContainer", "lbContainer", "lbExpand", "lbHide")]
+[node name="MapInfoContainer" type="Panel" unique_id=150923669 node_paths=PackedStringArray("info", "dim", "coverBackground", "cover", "mainLabel", "extraLabel", "artistLink", "exportButton", "favoriteButton", "videoButton", "copyButton", "copyDialog", "deleteButton", "actions", "preview", "speedHolder", "speedPresets", "playHolder", "startButton", "leaderboard", "lbScrollContainer", "lbContainer", "lbExpand", "lbHide")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -184,14 +184,12 @@ info = NodePath("Info")
 dim = NodePath("Dim")
 coverBackground = NodePath("Info/Control/Background")
 cover = NodePath("Info/Control/Background/Cover")
-infoSubholder = NodePath("Info/Control/infoControl/infoSubholder")
-mainLabelParent = NodePath("Info/Control/infoControl/infoSubholder/Main")
-extraLabelParent = NodePath("Info/Control/infoControl/infoSubholder/Extra")
+mainLabel = NodePath("Info/Control/infoControl/infoSubholder/Main")
+extraLabel = NodePath("Info/Control/infoControl/infoSubholder/Extra")
 artistLink = NodePath("Info/Control/Background/ArtistLink")
 exportButton = NodePath("Info/Control/infoControl/infoSubholder/Buttons/Export")
 favoriteButton = NodePath("Info/Control/infoControl/infoSubholder/Buttons/Favorite")
 videoButton = NodePath("Info/Control/infoControl/infoSubholder/Buttons/Video")
-videoDialog = NodePath("Info/Control/infoControl/infoSubholder/Buttons/Video/VideoDialog")
 copyButton = NodePath("Info/Control/infoControl/infoSubholder/Buttons/Copy")
 copyDialog = NodePath("Info/Control/infoControl/infoSubholder/Buttons/Copy/CopyDialog")
 deleteButton = NodePath("Info/Control/infoControl/infoSubholder/Buttons/Delete")
@@ -341,69 +339,51 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 
-[node name="Extra" type="VBoxContainer" parent="Info/Control/infoControl/infoSubholder" unique_id=1425627493]
+[node name="Extra" type="RichTextLabel" parent="Info/Control/infoControl/infoSubholder" unique_id=469525934]
+auto_translate_mode = 2
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.02
+anchor_left = 0.019000001
 anchor_top = 0.572
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -1.0
+offset_left = -0.08819294
+offset_top = -0.51600647
 offset_right = -8.0
-offset_bottom = -58.0
-grow_horizontal = 0
-grow_vertical = 0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_auto_translate_mode = 2
 theme = ExtResource("4_4d08m")
-theme_override_constants/separation = 0
-alignment = 2
-
-[node name="Ln1" type="Label" parent="Info/Control/infoControl/infoSubholder/Extra" unique_id=879761925]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.53333336)
-theme_override_font_sizes/font_size = 18
-text = "{0}"
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "[color=ffffff88]{0}
+{1}"
+fit_content = true
+autowrap_mode = 2
 horizontal_alignment = 2
+vertical_alignment = 2
 
-[node name="Ln2" type="Label" parent="Info/Control/infoControl/infoSubholder/Extra" unique_id=1432938699]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.53333336)
-theme_override_font_sizes/font_size = 18
-text = "{0} notes"
-horizontal_alignment = 2
-
-[node name="Main" type="VBoxContainer" parent="Info/Control/infoControl/infoSubholder" unique_id=1380004783]
+[node name="Main" type="RichTextLabel" parent="Info/Control/infoControl/infoSubholder" unique_id=394044659]
+auto_translate_mode = 2
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.016
+anchor_left = 0.015000001
 anchor_right = 0.984
 anchor_bottom = 0.57600003
+offset_left = 0.21499968
 offset_top = 6.0
+offset_right = -0.09597778
+offset_bottom = -0.12800598
+tooltip_auto_translate_mode = 2
+mouse_filter = 1
 theme = ExtResource("4_4d08m")
-theme_override_constants/separation = 4
-
-[node name="Ln1" type="Label" parent="Info/Control/infoControl/infoSubholder/Main" unique_id=297171576]
-layout_mode = 2
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 24
-text = "{0}"
-
-[node name="Ln2" type="Label" parent="Info/Control/infoControl/infoSubholder/Main" unique_id=1670190709]
-layout_mode = 2
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 24
-text = "{0}"
-
-[node name="Ln3" type="Label" parent="Info/Control/infoControl/infoSubholder/Main" unique_id=1624627554]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.5647059, 0.5647059, 0.5882353, 1)
-theme_override_font_sizes/font_size = 16
-text = "by {0}"
-
-[node name="Ln4" type="Label" parent="Info/Control/infoControl/infoSubholder/Main" unique_id=508160796]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.26666668)
-theme_override_font_sizes/font_size = 12
-text = "{0}"
+theme_override_constants/paragraph_separation = 4
+bbcode_enabled = true
+text = "[outline_size=2][font_size=24]{0}
+[color={1}]{2} [font_size=16][color=909096]
+{3}
+[font_size=12][color=ffffff44]{4}"
 
 [node name="Buttons" type="HBoxContainer" parent="Info/Control/infoControl/infoSubholder" unique_id=1191092010]
 auto_translate_mode = 1
