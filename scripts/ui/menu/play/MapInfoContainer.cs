@@ -33,15 +33,12 @@ public partial class MapInfoContainer : Panel, ISkinnable
     private TextureRect cover;
 
     [Export]
-    private Control infoSubholder;
+    private RichTextLabel mainLabel;
+    private string mainLabelFormat;
 
     [Export]
-    private VBoxContainer mainLabelParent;
-    private List<Label> mainLabelLines = [];
-
-    [Export]
-    private VBoxContainer extraLabelParent;
-    private List<Label> extraLabelLines = [];
+    private RichTextLabel extraLabel;
+    private string extraLabelFormat;
 
     [Export]
     private LinkPopupButton artistLink;
@@ -122,14 +119,8 @@ public partial class MapInfoContainer : Panel, ISkinnable
 
     public override void _Ready()
     {
-        mainLabelLines.Add(mainLabelParent.GetNode<Label>("Ln1"));
-        mainLabelLines.Add(mainLabelParent.GetNode<Label>("Ln2"));
-        mainLabelLines.Add(mainLabelParent.GetNode<Label>("Ln3"));
-        mainLabelLines.Add(mainLabelParent.GetNode<Label>("Ln4"));
-
-        extraLabelLines.Add(extraLabelParent.GetNode<Label>("Ln1"));
-        extraLabelLines.Add(extraLabelParent.GetNode<Label>("Ln2"));
-
+        mainLabelFormat = mainLabel.Text;
+        extraLabelFormat = extraLabel.Text;
         artistLinkFormat = artistLink.Text;
         outlineMaterial = info.GetNode<Panel>("Outline").Material as ShaderMaterial;
 
@@ -436,17 +427,20 @@ public partial class MapInfoContainer : Panel, ISkinnable
         // Info
 
         var difficultyColor = Constants.DIFFICULTY_COLORS[Math.Clamp(map.Difficulty, 0, Constants.DIFFICULTY_COLORS.Length - 1)];
+        string mapperText = I18n.Tr("by {0}", map.PrettyMappers);
+        string notesLengthText = I18n.Tr("{0} notes", map.Notes.Length);
 
-        mainLabelLines[0].Text = util.String.SanitizeBBCode(map.PrettyTitle);
+        mainLabel.Text = string.Format(
+            CultureInfo.CurrentCulture,
+            mainLabelFormat,
+            util.String.SanitizeBBCode(map.PrettyTitle),
+            difficultyColor.ToHtml(),
+            util.String.SanitizeBBCode(map.DifficultyName),
+            util.String.SanitizeBBCode(mapperText),
+            util.String.SanitizeBBCode(map.Name)
+        );
 
-        mainLabelLines[1].Text = util.String.SanitizeBBCode(map.DifficultyName);
-        mainLabelLines[1].SelfModulate = difficultyColor;
-
-        mainLabelLines[2].Text = I18n.TrF(CultureInfo.CurrentCulture, mainLabelLines[2].Text, util.String.SanitizeBBCode(map.PrettyMappers));
-        mainLabelLines[3].Text = util.String.SanitizeBBCode(map.Name);
-
-        extraLabelLines[0].Text = util.String.FormatTime(map.Length / 1000);
-        extraLabelLines[1].Text = I18n.TrF(CultureInfo.CurrentCulture, extraLabelLines[1].Text, map.Notes.Length);
+        extraLabel.Text = string.Format(CultureInfo.CurrentCulture, extraLabelFormat, util.String.FormatTime(map.Length / 1000), notesLengthText);
 
         coverBackground.SelfModulate = difficultyColor;
         cover.Texture = map.Cover;

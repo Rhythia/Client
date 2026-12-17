@@ -278,10 +278,16 @@ public partial class SettingsManager : Node
                 break;
             case "macOS":
                 string executablePathMac = Path.GetFullPath(Path.Combine(executablePath, "../../.."));
-                OS.CreateProcess("/bin/sh", ["-c", $"while kill -0 {pid} 2>/dev/null; do sleep 0.1; done; open '{executablePathMac.Replace("'", "'\\''")}'"]);
+                OS.CreateProcess(
+                    "/bin/sh",
+                    ["-c", $"while kill -0 {pid} 2>/dev/null; do sleep 0.1; done; open '{executablePathMac.Replace("'", "'\\''")}'"]
+                );
                 break;
             case "Linux":
-                OS.CreateProcess("/bin/sh", ["-c", $"while kill -0 {pid} 2>/dev/null; do sleep 0.1; done; exec '{executablePath.Replace("'", "'\\''")}'"]);
+                OS.CreateProcess(
+                    "/bin/sh",
+                    ["-c", $"while kill -0 {pid} 2>/dev/null; do sleep 0.1; done; exec '{executablePath.Replace("'", "'\\''")}'"]
+                );
                 break;
         }
 
