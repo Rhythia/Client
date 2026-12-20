@@ -195,7 +195,7 @@ public static class MapCache
         var maps = FetchAll();
 
         HashSet<string> hashSet = [];
-        maps.ForEach(map => hashSet.Add(map.FolderPath));
+        maps.ForEach(map => hashSet.Add(BackSlashToForwardSlash(map.FolderPath)));
 
         // Maps that need to be parsed - maps in database cache
         FilesToSync.Value = toParseMaps.Length - maps.Count;
