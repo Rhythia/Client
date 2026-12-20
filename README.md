@@ -23,8 +23,6 @@
 
 - [About](#about)
 - [Downloading the Game](#downloading-the-game)
-  - [Rewrite (Current)](#rewrite-current-maintained-client)
-  - [Nightly (Legacy)](#nightly-legacy)
 - [Installation](#installation)
   - [Windows](#windows)
   - [Linux](#linux)
@@ -46,44 +44,20 @@
 
 ## Downloading the Game
 
-There are currently two builds of the game available.
-
 > [!IMPORTANT]
 > **Do not** clone this repository to play the game. Use the download links below instead.
 
-### Rewrite (Current Maintained Client)
+You can view all releases on the [releases page](https://github.com/Rhythia/Client/releases).
 
-The current client being actively maintained, now in early testing.
-
-> [!NOTE]
-> **Recommended** — This is the latest version of the client. Please report any bugs found in **#bug-reports** on our [Discord](https://discord.gg/rhythia) server.
-
-You can view all releases on the [Rewrite releases page](https://github.com/Rhythia/Client/releases).
-
-| Platform | Direct Download |
+| Platform | Download |
 |---|---|
 | **Windows** | [Download](https://github.com/Rhythia/Client/releases/latest/download/windows.zip) |
 | **Linux** | [Download](https://github.com/Rhythia/Client/releases/latest/download/linux.zip) |
 
 You can view the Rewrite source code [here](https://github.com/Rhythia/Client).
 
-### Nightly (Legacy)
-
-The legacy client we all know and (somewhat) love. We recommend this client if you're just starting out for now.
-
-> [!WARNING]
-> **Nightly is no longer being maintained.** All current development efforts are focused on the Rewrite client above.
-
-You can view all releases on the [Nightly releases page](https://github.com/David20122/sound-space-plus/releases).
-
-| Platform | Direct Download |
-|---|---|
-| **Windows** | [Download](https://github.com/David20122/sound-space-plus/releases/latest/download/windows.zip) |
-| **Linux** | [Download](https://github.com/David20122/sound-space-plus/releases/latest/download/linux.zip) |
-
-You can view Nightly's source code [here](https://github.com/David20122/sound-space-plus).
-
----
+> [!NOTE]
+> Please report any bugs found in **#bug-reports** on our [Discord](https://discord.gg/rhythia) server.
 
 ## Installation
 
@@ -285,7 +259,7 @@ dotnet tool restore
 - Keep PRs focused — one feature or fix per PR.
 - Test your changes locally before submitting.
 - For large changes, open an issue first to discuss the approach.
-- Always state AI usage in PRs and issues, you should be able to explain and fix any code you submit.
+- Understand what you're writing and be able to fix any issues that come up. Do not open vibecoded PRs / issues. State AI usage if you utilized AI for writing code.
 
 ---
 
