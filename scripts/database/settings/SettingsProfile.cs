@@ -1360,7 +1360,6 @@ public partial class SettingsProfile
 
         #region Other
 
-        // hmm, this all looks kinda clunky
         Language = new(Constants.SUPPORTED_LANGUAGES[0])
         {
             Id = "Language",
