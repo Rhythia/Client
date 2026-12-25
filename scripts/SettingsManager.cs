@@ -99,9 +99,26 @@ public partial class SettingsManager : Node
         Load();
     }
 
+    /// <summary>
+    /// A profile name becomes a file name, so it must be one the OS accepts.
+    /// </summary>
+    public static bool IsValidProfileName(string profile)
+    {
+        return !string.IsNullOrWhiteSpace(profile)
+            && profile == profile.Trim()
+            && profile.IndexOfAny(Path.GetInvalidFileNameChars()) == -1
+            && !profile.EndsWith('.');
+    }
+
     public static void SetCurrentProfile(string profile = null)
     {
         profile ??= GetCurrentProfile();
+
+        if (!IsValidProfileName(profile))
+        {
+            Logger.Error($"Refusing to select invalid profile name '{profile}'");
+            return;
+        }
 
         File.WriteAllText($"{Constants.USER_FOLDER}/current_profile.txt", profile);
     }
@@ -112,7 +129,14 @@ public partial class SettingsManager : Node
 
         if (File.Exists(file))
         {
-            return File.ReadAllText(file);
+            string profile = File.ReadAllText(file).Trim();
+
+            if (IsValidProfileName(profile))
+            {
+                return profile;
+            }
+
+            Logger.Error($"current_profile.txt holds an invalid profile name '{profile}', using default");
         }
 
         return "default";

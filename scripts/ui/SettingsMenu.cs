@@ -55,6 +55,15 @@ public partial class SettingsMenu : ColorRect
 
         profileEdit.TextSubmitted += (profile) =>
         {
+            profile = profile.Trim();
+
+            // reject names the file system can't store before anything is written
+            if (!SettingsManager.IsValidProfileName(profile))
+            {
+                ToastNotification.Notify("Profile names can't contain \\ / : * ? \" < > |", 2);
+                return;
+            }
+
             profileEdit.Visible = false;
 
             SettingsManager.Save();

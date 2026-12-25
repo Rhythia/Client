@@ -226,13 +226,36 @@ public partial class Rhythia : Node
 
         Stats.Instance.TotalPlaytime += (Time.GetTicksUsec() - Constants.STARTED) / 1000000;
 
+        // Each step is guarded: a failed save must never stop the game from closing.
         if (loaded)
         {
-            SettingsManager.Save();
-            Stats.Save();
+            try
+            {
+                SettingsManager.Save();
+            }
+            catch (Exception exception)
+            {
+                Logger.Error(exception);
+            }
+
+            try
+            {
+                Stats.Save();
+            }
+            catch (Exception exception)
+            {
+                Logger.Error(exception);
+            }
         }
 
-        Discord.Client.Dispose();
+        try
+        {
+            Discord.Client.Dispose();
+        }
+        catch (Exception exception)
+        {
+            Logger.Error(exception);
+        }
 
         var quitTween = Instance.CreateTween();
         quitTween
